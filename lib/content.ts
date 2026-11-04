@@ -636,16 +636,17 @@ export const audit = {
 /* TEAM PLACEHOLDERS — replace with the real people behind RURO before launch.
    Entries marked placeholder render with a visible placeholder tag. */
 export type Venture = { name: string; role: string; text: string; url?: string };
-export type Person = { name: string; role: string; bio: string; photo?: string; ventures?: Venture[]; placeholder?: true };
+export type Person = { name: string; role: string; bio: string; photo?: string; website?: string; ventures?: Venture[]; placeholder?: true };
 export const team: Person[] = [
   {
     name: "Aarupadaiyar KJ.",
     role: "Founder of RURO · Co-founder and CTO of Trafy and Stat6",
     bio: "Founder of RURO. Also a co-founder and CTO of two other companies, which are below.",
     photo: "/people/owner.jpg",
+    website: "https://aarupadaiyar.ruro.in",
     ventures: [
       { name: "RURO", role: "Founder", text: "A digital identity studio that writes, designs, builds and looks after personal websites for founders and executives." },
-      { name: "Trafy", role: "Co-founder and CTO", text: "The first social media built for students, recruiters and working professionals.", url: "https://trafy.ai" },
+      { name: "Trafy", role: "Co-founder and CTO", text: "The first social media built for students, recruiters and working professionals.", url: "https://trafy.si" },
       { name: "Stat6", role: "Co-founder and CTO", text: "An Indian-origin business management system (BMS) and custom software company.", url: "https://stat6.si" },
     ],
   },

@@ -110,7 +110,7 @@ export const siteGraph = {
       name: founder.name,
       jobTitle: founder.jobTitle,
       url: `${site.url}/about`,
-      sameAs: ["https://www.linkedin.com/in/aarupadaiyarkj/"],
+      sameAs: ["https://www.linkedin.com/in/aarupadaiyarkj/", "https://aarupadaiyar.ruro.in"],
       worksFor: { "@id": orgId },
     },
   ],

@@ -61,6 +61,15 @@ export function Studio({ kicker = "03 · The studio" }: { kicker?: string }) {
               <h3 className="display text-3xl text-royal md:text-4xl">{owner.name}</h3>
               <p className="eyebrow mt-2 text-ink/70">{owner.role}</p>
               <p className="mt-4 text-base leading-relaxed text-ink/80">{owner.bio}</p>
+              {owner.website && (
+                <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-ink/65">Personal website</span>
+                  <a href={owner.website} target="_blank" rel="noopener noreferrer" className="link-underline inline-flex min-h-9 items-center gap-1 font-mono text-[0.75rem] tracking-[0.04em] text-royal">
+                    {owner.website.replace(/^https?:\/\//, "")} <span aria-hidden>↗</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                </p>
+              )}
               {owner.ventures && (
                 <ul className="mt-5 border-t-2 border-royal">
                   {owner.ventures.map((v) => (

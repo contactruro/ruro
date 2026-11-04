@@ -243,7 +243,7 @@ export function HeroGreek() {
       ref={root}
       aria-labelledby="hero-title"
       data-nav-dark={night ? "" : undefined}
-      className="relative isolate h-screen h-svh w-full overflow-hidden bg-paper text-ink"
+      className="relative isolate min-h-svh w-full overflow-hidden bg-paper text-ink lg:h-screen lg:h-svh"
       style={{ "--sky-top": "#f4b98c", "--sky-bot": "#fbeedd", "--tint": "#f8e8d6", "--day": 0.75, "--star": 0, "--sun-x": "12%", "--sun-y": "104%", "--moon-x": "12%", "--moon-y": "104%", "--sun-o": 1, "--moon-o": 0 } as React.CSSProperties}
     >
       {/* the page tint, following the hour */}
@@ -276,7 +276,7 @@ export function HeroGreek() {
       ))}
 
       {/* royal ground: thin gold rings spreading from behind the arch */}
-      <div aria-hidden className="pointer-events-none absolute right-[-4%] top-1/2 -z-10 hidden aspect-square w-[min(64rem,86vw)] -translate-y-1/2 lg:block" style={{ background: "repeating-radial-gradient(circle, transparent 0 38px, rgba(196,156,84,0.38) 38px 39px)", WebkitMaskImage: "radial-gradient(circle, #000 20%, transparent 70%)", maskImage: "radial-gradient(circle, #000 20%, transparent 70%)" }} />
+      <div aria-hidden className="ring-breathe pointer-events-none absolute left-1/2 top-[26%] -z-10 aspect-square w-[135vw] -translate-x-1/2 -translate-y-1/2 lg:left-auto lg:right-[-4%] lg:top-1/2 lg:w-[min(64rem,86vw)] lg:translate-x-0" style={{ background: "repeating-radial-gradient(circle, transparent 0 38px, rgba(196,156,84,0.38) 38px 39px)", WebkitMaskImage: "radial-gradient(circle, #000 20%, transparent 70%)", maskImage: "radial-gradient(circle, #000 20%, transparent 70%)" }} />
 
       {/* stars across the page after dark, gold dust by day */}
       {Array.from({ length: 46 }, (_, i) => (
@@ -319,7 +319,7 @@ export function HeroGreek() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img aria-hidden src={`${A}/star-glow.webp`} alt="" className="star-pulse pointer-events-none absolute -z-10" style={{ left: "6%", top: "10%", width: 46, opacity: "calc(var(--lit) * 0.95)", animationDelay: "-1.4s" }} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img aria-hidden src={`${A}/star-gold.webp`} alt="" className="gold-glint pointer-events-none absolute z-[4] hidden lg:block" style={{ right: "3.5%", top: "17%", width: 58 }} />
+      <img aria-hidden src={`${A}/star-gold.webp`} alt="" className="gold-glint pointer-events-none absolute z-[4] w-9 lg:w-[58px]" style={{ right: "3.5%", top: "22%" }} />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img aria-hidden src={`${A}/star-gold.webp`} alt="" className="gold-glint pointer-events-none absolute z-[4] hidden lg:block" style={{ left: "40%", bottom: "20%", width: 36, animationDelay: "-2.1s" }} />
 
@@ -328,26 +328,26 @@ export function HeroGreek() {
       <Drape side="right" className="mt-20 hidden h-[18rem] w-[10rem] lg:block" />
       <ParallaxScene>
         <Layer src={`${A}/cloud-soft.webp`} className="bottom-[-14%] left-[-10%] w-[min(46rem,70vw)] opacity-80" depth={0.4} scroll={60} float={false} feather shadow={false} />
-        <Layer src={`${A}/cherub-gold.webp`} className="right-[44%] top-[14%] hidden w-[6.5rem] lg:block" depth={1.4} tilt={8} drag z={3} />
+        <Layer src={`${A}/cherub-gold.webp`} className="right-[5%] top-[14%] w-[2.8rem] lg:right-[44%] lg:top-[14%] lg:w-[6.5rem]" depth={1.4} tilt={8} drag z={3} />
         <Layer src={`${A}/cherub-gold.webp`} className="bottom-[9%] right-[1.5%] hidden w-[4.5rem] lg:block" depth={1.8} tilt={8} flip drag z={3} />
       </ParallaxScene>
 
       {/* a Greek-key border along the foot */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-5 opacity-70" style={{ backgroundImage: KEY, backgroundRepeat: "repeat-x", backgroundSize: "28px 20px", borderTop: "1px solid rgba(176,140,78,0.4)" }} />
 
-      <div className="relative z-10 mx-auto grid h-full max-w-[88rem] grid-cols-1 items-center gap-6 px-6 pb-8 pt-24 sm:px-10 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative z-10 mx-auto grid min-h-svh max-w-[88rem] grid-cols-1 content-center items-center gap-5 px-6 pb-10 pt-20 sm:px-10 lg:h-full lg:min-h-0 lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:pb-8 lg:pt-24">
         {/* copy */}
         <div className="relative z-10 flex flex-col items-center text-center lg:items-start lg:text-left">
-          <span className="glass-ivory rounded-full px-4 py-2 font-[system-ui] text-xs sm:text-sm">A digital identity studio for founders and executives</span>
-          <h1 id="hero-title" className="display mt-6 text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[5.2rem]">
+          <span className="rise-in glass-ivory rounded-full px-4 py-2 font-[system-ui] text-xs sm:text-sm" style={{ "--d": "0.05s" } as React.CSSProperties}>A digital identity studio for founders and executives</span>
+          <h1 id="hero-title" className="rise-in display mt-5 text-[2.35rem] leading-[1.05] sm:text-6xl lg:mt-6 lg:text-[5.2rem]" style={{ "--d": "0.15s" } as React.CSSProperties}>
             Your only digital house
             <br />
             <span className="hl">that tells your story</span>
           </h1>
-          <p className="mt-6 max-w-xl font-[system-ui] text-sm leading-relaxed text-ink/75 sm:text-base">
+          <p className="rise-in mt-4 max-w-xl font-[system-ui] text-[0.8125rem] leading-relaxed text-ink/75 sm:text-base lg:mt-6" style={{ "--d": "0.3s" } as React.CSSProperties}>
             We interview you, write it, build it and keep it current, so when people search your name they find the real you, in your way.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-start">
+          <div className="rise-in mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:mt-8 lg:justify-start" style={{ "--d": "0.45s" } as React.CSSProperties}>
             <a href={cta.primary.href} data-track="cta_click" data-track-label="Start your story" className="cta-royal group">
               <span className="cta-royal__shine" aria-hidden />
               <span className="relative">Start your story</span>
@@ -361,7 +361,7 @@ export function HeroGreek() {
               See examples
             </a>
           </div>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-[system-ui] lg:justify-start">
+          <div className="rise-in mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-[system-ui] lg:mt-8 lg:justify-start" style={{ "--d": "0.6s" } as React.CSSProperties}>
             {SCENES.map((s, i) => (
               <button
                 key={s.label}
@@ -377,7 +377,7 @@ export function HeroGreek() {
         </div>
 
         {/* the arch */}
-        <div className="train-bob relative mx-auto hidden aspect-[3/4.1] w-[min(34rem,42vw)] lg:block" aria-hidden>
+        <div className="arch-rise train-bob relative order-first mx-auto aspect-[3/4.1] w-[min(14.5rem,58vw)] lg:order-none lg:w-[min(34rem,42vw)]" aria-hidden>
           {/* stone frame */}
           <div className="absolute inset-0 rounded-t-[999px] bg-[linear-gradient(160deg,#f4efe4,#d9cfba_45%,#efe8d8)] shadow-[0_40px_70px_-30px_rgba(70,48,30,0.45)]" />
           <div className="absolute inset-[3.2%] rounded-t-[999px] bg-[linear-gradient(200deg,#ece4d2,#cdbfa4)]" />
