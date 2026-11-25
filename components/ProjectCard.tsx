@@ -6,7 +6,7 @@ import type { Project } from "@/lib/projects";
 
 /* The same browser-window frame as the studies, for the sites RURO built for clients. It carries the label
    "RURO project" where the studies say "Not RURO work", so the two can never be confused. */
-export function ProjectFrame({ p, priority = false, className = "" }: { p: Project; priority?: boolean; className?: string }) {
+export function ProjectFrame({ p, priority = false, className = "", captured = "October 2026" }: { p: Pick<Project, "domain" | "image" | "imageAlt">; priority?: boolean; className?: string; captured?: string }) {
   return (
     <figure className={`overflow-hidden border border-ink/30 bg-paper ${className}`}>
       <div className="flex items-center gap-3 border-b border-ink/30 bg-paper-deep px-4 py-2.5">
@@ -28,7 +28,7 @@ export function ProjectFrame({ p, priority = false, className = "" }: { p: Proje
           className="object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-[1.03]"
         />
       </div>
-      <figcaption className="sr-only">Homepage of {p.domain}, a site built by RURO, as captured in October 2026.</figcaption>
+      <figcaption className="sr-only">Homepage of {p.domain}, a site built by RURO, as captured in {captured}.</figcaption>
     </figure>
   );
 }

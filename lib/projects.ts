@@ -121,3 +121,79 @@ export const projects: Project[] = [
     permission: "Shown with the permission of Steven Bennett. The site and its words belong to him.",
   },
 ];
+
+/* More sites RURO has built. Unlike the two case studies above, these are not written up: each is listed with a link to
+   the live site, and the two blocks of text for each restate only what the site says about itself or shows on its pages
+   (read on 23 November 2026). Nothing about the brief, the timeline, the problem faced or the results is claimed. The
+   screenshots are captures of each homepage on that date. */
+export type BuiltSite = {
+  slug: string;
+  name: string;
+  kind: string;
+  domain: string;
+  url: string;
+  image: string;
+  imageAlt: string;
+  /** What the business or project is, in the site's own terms. */
+  about: string;
+  /** What the site itself presents or does. */
+  shows: string;
+};
+
+export const builtSites: BuiltSite[] = [
+  {
+    slug: "northbeam-infra",
+    name: "Northbeam Infra",
+    kind: "Engineering and construction company",
+    domain: "north-beam-chi.vercel.app",
+    url: "https://north-beam-chi.vercel.app/",
+    image: "/projects/northbeam-infra.jpg",
+    imageAlt: "The homepage of Northbeam Infra: “Industrial facilities, engineered and built by one accountable team.” beside a 3D model of a plant at its civil works stage",
+    about: "An engineering-led EPC company delivering industrial and infrastructure projects: civil works, PEB and structural steel, composite construction and MEP. The site says it is part of Halden Industrial Group, established 1994.",
+    shows: "A 3D model of a plant you can rotate that builds up stage by stage as you scroll (civil works, steel erection, envelope and floors, MEP and utilities, commissioning), with pages for each capability, the delivery process from award to handover, and the projects.",
+  },
+  {
+    slug: "arcvale",
+    name: "Arcvale Door Systems",
+    kind: "Steel door manufacturer, South India",
+    domain: "arcvale.vercel.app",
+    url: "https://arcvale.vercel.app/",
+    image: "/projects/arcvale.jpg",
+    imageAlt: "The homepage of Arcvale Door Systems: “Built to hold the line.” beside a pair of red fire rated steel doors and a certified 120 minute fire rating",
+    about: "A manufacturer that makes and installs 2 hour fire rated, scientific, general purpose and fully glass steel doors for commercial, institutional and residential projects across South India. The site says the doors are made in house and fitted by its own teams, and gives the year 2004.",
+    shows: "A bold “Built to hold the line.” opening beside photographs of its red steel doors and a 120 minute fire rating, with the four door types, accessories, quality, installation, clientele, a six-step process and a quote request.",
+  },
+  {
+    slug: "indie-studio",
+    name: "indie",
+    kind: "AI animation studio",
+    domain: "projectindie.online",
+    url: "https://projectindie.online/",
+    image: "/projects/indie-studio.jpg",
+    imageAlt: "The homepage of indie: the words “We make brands move.” over a 3D city",
+    about: "An AI animation studio that makes brand films, ads and cinematic work, directed by people and powered by AI.",
+    shows: "A 3D city you fly through as you scroll: six buildings for six services (brand films, ads, characters, film, explainers and social loops), set in a film-style interface.",
+  },
+  {
+    slug: "stat6-gulf",
+    name: "Stat6, Gulf",
+    kind: "Websites, software and marketing studio, Dubai",
+    domain: "ae.stat6.si",
+    url: "https://ae.stat6.si/",
+    image: "/projects/stat6-gulf.jpg",
+    imageAlt: "The homepage of Stat6 for the Gulf, laid out like a newspaper front page: “Websites that sell while you sleep.”",
+    about: "A Dubai studio that builds websites, custom software and WhatsApp AI agents, gets Gulf businesses found on Google and ChatGPT, and runs their marketing, across the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.",
+    shows: "A homepage set out like a newspaper front page, with stories on bilingual Arabic and English sites, a WhatsApp agent, search visibility and a notebook for each of six Gulf markets, plus case files and a request for a proposal.",
+  },
+  {
+    slug: "x6",
+    name: "X6",
+    kind: "Cryptocurrency ecosystem",
+    domain: "xsix.space",
+    url: "https://xsix.space/",
+    image: "/projects/x6.jpg",
+    imageAlt: "The homepage of X6: “A new era of currency begins here.” beside a silver X6 coin",
+    about: "A connected cryptocurrency ecosystem where blockchain infrastructure, intelligent technology and global digital participation come together. The content is X6’s own; RURO built the website and makes no claim about the coin.",
+    shows: "A silver X6 coin at the centre of the opening, then pages for the vision, technology, ecosystem, token, roadmap and community.",
+  },
+];
