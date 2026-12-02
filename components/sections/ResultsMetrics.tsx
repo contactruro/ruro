@@ -72,7 +72,7 @@ function Gauge({ active }: { active: boolean }) {
         {/* bands, drawn on one half circle with pathLength 100 */}
         <path d="M20 100 A80 80 0 0 1 180 100" pathLength={100} fill="none" stroke="#9b111e" strokeWidth="14" strokeDasharray="49.5 100.5" />
         <path d="M20 100 A80 80 0 0 1 180 100" pathLength={100} fill="none" stroke="#e6c27a" strokeWidth="14" strokeDasharray="40 110" strokeDashoffset="-50" />
-        <path d="M20 100 A80 80 0 0 1 180 100" pathLength={100} fill="none" stroke="#17233b" strokeWidth="14" strokeDasharray="10 120" strokeDashoffset="-90" />
+        <path d="M20 100 A80 80 0 0 1 180 100" pathLength={100} fill="none" stroke="#1e8f55" strokeWidth="14" strokeDasharray="10 120" strokeDashoffset="-90" />
         {/* needle */}
         <g style={{ transform: `rotate(${angle}deg)`, transformOrigin: "100px 100px", transition: "transform 1.5s cubic-bezier(0.22,1,0.36,1)" }}>
           <path d="M100 100 L100 30" stroke="#17233b" strokeWidth="3" strokeLinecap="round" />
@@ -89,7 +89,7 @@ function Gauge({ active }: { active: boolean }) {
       <div className="mt-3 flex gap-4 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-ink/60">
         <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-accent" />Poor</span>
         <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-[#e6c27a]" />Needs work</span>
-        <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-[#17233b]" />Good</span>
+        <span className="inline-flex items-center gap-1.5"><i className="size-2 rounded-full bg-[#1e8f55]" />Good</span>
       </div>
     </div>
   );
@@ -102,20 +102,20 @@ function Speed({ active }: { active: boolean }) {
     <div>
       <div className="flex items-baseline justify-between">
         <p className="text-[0.9375rem] font-medium text-[#17233b]">Main content on screen</p>
-        <p className="display text-4xl tabular-nums text-accent">{active ? secs : "0.0"}s</p>
+        <p className="display text-4xl tabular-nums text-[#1e8f55]">{active ? secs : "0.0"}s</p>
       </div>
       <div className="relative mt-5 h-3 overflow-visible rounded-full">
-        <span className="absolute inset-y-0 left-0 w-[62.5%] rounded-l-full bg-[#17233b]/15" />
+        <span className="absolute inset-y-0 left-0 w-[62.5%] rounded-l-full bg-[#1e8f55]/18" />
         <span className="absolute inset-y-0 right-0 w-[37.5%] rounded-r-full bg-accent/20" />
         {/* the run */}
-        <span className="absolute inset-y-0 left-0 rounded-full bg-[#17233b]" style={{ width: `${pos * 100}%`, transition: "width 1.5s cubic-bezier(0.22,1,0.36,1)" }} />
-        <span className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-[#17233b] bg-[#f5efe3] shadow" style={{ left: `${pos * 100}%`, transition: "left 1.5s cubic-bezier(0.22,1,0.36,1)" }} />
+        <span className="absolute inset-y-0 left-0 rounded-full bg-[#1e8f55]" style={{ width: `${pos * 100}%`, transition: "width 1.5s cubic-bezier(0.22,1,0.36,1)" }} />
+        <span className="absolute top-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-[#1e8f55] bg-[#f5efe3] shadow" style={{ left: `${pos * 100}%`, transition: "left 1.5s cubic-bezier(0.22,1,0.36,1)" }} />
         {/* Google's good limit */}
-        <span className="absolute -top-2 bottom-[-0.5rem] left-[62.5%] w-px bg-accent" />
+        <span className="absolute -top-2 bottom-[-0.5rem] left-[62.5%] w-px bg-[#1e8f55]" />
       </div>
       <div className="relative mt-3 h-8 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink/55">
         <span className="absolute left-0">0s</span>
-        <span className="absolute left-[62.5%] -translate-x-1/2 whitespace-nowrap text-accent">Good limit 2.5s</span>
+        <span className="absolute left-[62.5%] -translate-x-1/2 whitespace-nowrap text-[#1e8f55]">Good limit 2.5s</span>
         <span className="absolute right-0">4s</span>
       </div>
     </div>
@@ -129,14 +129,14 @@ function Checks({ active }: { active: boolean }) {
     <ul className="grid gap-3">
       {CHECKS.map((c, i) => (
         <li key={c} className="flex items-center gap-3">
-          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#17233b] text-[#f5efe3] transition-[transform,opacity] duration-500" style={{ transitionDelay: `${0.5 + i * 0.45}s`, transform: active ? "scale(1)" : "scale(0.4)", opacity: active ? 1 : 0 }}>
+          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[#1e8f55] text-white transition-[transform,opacity] duration-500" style={{ transitionDelay: `${0.5 + i * 0.45}s`, transform: active ? "scale(1)" : "scale(0.4)", opacity: active ? 1 : 0 }}>
             <Check aria-hidden weight="bold" className="size-3.5" />
           </span>
           <span className="w-32 shrink-0 text-[0.9375rem] text-[#17233b]">{c}</span>
-          <span className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[#17233b]/12">
-            <span className="absolute inset-y-0 left-0 rounded-full bg-accent" style={{ width: active ? "100%" : "0%", transition: `width 1.1s cubic-bezier(0.22,1,0.36,1) ${i * 0.45}s` }} />
+          <span className="relative h-2.5 flex-1 overflow-hidden rounded-full bg-[#1e8f55]/15">
+            <span className="absolute inset-y-0 left-0 rounded-full bg-[#1e8f55]" style={{ width: active ? "100%" : "0%", transition: `width 1.1s cubic-bezier(0.22,1,0.36,1) ${i * 0.45}s` }} />
           </span>
-          <span className="display w-12 text-right text-2xl tabular-nums text-accent">100</span>
+          <span className="display w-12 text-right text-2xl tabular-nums text-[#1e8f55]">100</span>
         </li>
       ))}
     </ul>

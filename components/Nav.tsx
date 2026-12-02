@@ -23,18 +23,33 @@ export function Nav() {
   const dialog = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
 
-  // While the film plays (about three screens of scroll) the nav sits over a dark scene.
+  // The nav uses light text only while the dark hero (marked data-nav-dark) is still under it. Once the hero has scrolled
+  // past the bar, it takes the ivory frosted ground and dark text, so it never goes white on a light section.
+  const overHero = () => {
+    const el = document.querySelector("[data-nav-dark]");
+    return el ? el.getBoundingClientRect().bottom > 72 : false;
+  };
   useMotionValueEvent(scrollY, "change", (v) => {
     setCondensed(v > 8);
-    setOver(v < window.innerHeight * 3.1);
+    setOver(overHero());
   });
   // Pages whose header is dark mark it with data-nav-dark; the nav then uses light text
   // until it takes its paper ground on scroll.
   useEffect(() => {
-    const check = () => setDarkHeader(!!document.querySelector("[data-nav-dark]"));
+    const check = () => {
+      setDarkHeader(!!document.querySelector("[data-nav-dark]"));
+      setOver(overHero());
+    };
     check();
+    // the hero can mount a moment after the bar does (the page loads in pieces), so look again as it settles
+    const t = [200, 600, 1400, 3000].map((ms) => setTimeout(check, ms));
     window.addEventListener("ruro:hero", check);
-    return () => window.removeEventListener("ruro:hero", check);
+    window.addEventListener("resize", check);
+    return () => {
+      t.forEach(clearTimeout);
+      window.removeEventListener("ruro:hero", check);
+      window.removeEventListener("resize", check);
+    };
   }, [pathname]);
   const onDark = darkHeader && over;
 
