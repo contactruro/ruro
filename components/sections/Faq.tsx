@@ -7,7 +7,7 @@ import { PhoneScene, SkyScene } from "../atelier/Scenes";
    only states a figure once the studio has set one. */
 export function Faq({ kicker = "Questions" }: { kicker?: string }) {
   const cost = {
-    q: "What does an estate cost?",
+    q: "How much does a website cost?",
     a: [
       studio.priceFrom ? `Sites start ${studio.priceFrom.replace(/^From /i, "from ")}.` : "We quote every site in writing after the first conversation.",
       "The price covers research, writing, design and building. Looking after the site after launch is an optional monthly fee",

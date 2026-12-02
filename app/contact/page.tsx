@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import { WhatsAppPanel } from "@/components/WhatsAppPanel";
 import { HeaderScene, SkyScene } from "@/components/atelier/Scenes";
 import { MaskLines } from "@/components/ui/Reveal";
 import { audit } from "@/lib/content";
@@ -26,8 +26,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 }
 
 const steps = [
-  ["01", "We read your enquiry ourselves."],
-  ["02", "If it is a good fit, we set up a private call."],
+  ["01", "You send the first message on WhatsApp."],
+  ["02", "We reply ourselves and, if it is a good fit, set up a private call."],
   ["03", "You get a written proposal made for you."],
 ];
 
@@ -43,7 +43,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <div className="lg:col-span-5">
           <p className="eyebrow flex items-center gap-3 text-accent">
             <span className="inline-block size-2 rounded-full bg-accent" aria-hidden />
-            {isAudit ? audit.title : "Enquiry"}
+            {isAudit ? audit.title : "Contact"}
           </p>
           <h1 className="display mt-6 text-[clamp(2.75rem,6.4vw,6rem)]">
             <MaskLines
@@ -54,13 +54,13 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/75 md:text-xl">
             {isAudit
               ? `${audit.summary}${studio.auditWithin ? ` Delivered within ${studio.auditWithin}.` : ""}`
-              : "Tell us a little about you and what people should know about you. We take on a few projects at a time, so we read every enquiry carefully."}
+              : "Tell us a little about you and what people should know about you. We take on a few projects at a time, so we read every message carefully."}
           </p>
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2">
           <div className="relative rounded-3xl bg-white/80 p-6 ring-1 ring-white shadow-[0_24px_50px_-26px_rgba(20,22,43,0.38)] md:p-10">
-            <EnquiryForm audit={isAudit} />
+            <WhatsAppPanel audit={isAudit} />
           </div>
           {studio.bookingUrl && (
             <p className="mt-6 text-base text-ink/75">

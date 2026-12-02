@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import { pageMeta } from "@/lib/seo";
-import { HeroGreek } from "@/components/sections/HeroGreek";
+import { HeroDayNight } from "@/components/sections/HeroDayNight";
 import { HomeIntro } from "@/components/sections/HomeIntro";
+import { HomeResults } from "@/components/sections/HomeResults";
+import { SearchAndAi } from "@/components/sections/SearchAndAi";
+import { DigitalTrust } from "@/components/sections/DigitalTrust";
 const Statement = dynamic(() => import("@/components/sections/Statement").then((m) => m.Statement));
 const Services = dynamic(() => import("@/components/sections/Services").then((m) => m.Services));
-const SampleSection = dynamic(() => import("@/components/sections/SampleSection").then((m) => m.SampleSection));
+const TwoApproaches = dynamic(() => import("@/components/sections/Approach").then((m) => m.TwoApproaches));
 const Engagement = dynamic(() => import("@/components/sections/Engagement").then((m) => m.Engagement));
 const Studio = dynamic(() => import("@/components/sections/Studio").then((m) => m.Studio));
 const FieldNotes = dynamic(() => import("@/components/sections/FieldNotes").then((m) => m.FieldNotes));
@@ -29,15 +32,18 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <HeroGreek />
-      <HomeIntro />
+      <HeroDayNight />
       <Statement />
+      <HomeIntro />
       <Services />
-      <SampleSection />
+      <TwoApproaches />
+      <SearchAndAi />
+      <DigitalTrust />
+      <HomeResults />
       <Engagement />
       <Studio />
       <FieldNotes />
-      <Faq kicker="05 · Questions" />
+      <Faq kicker="Questions" />
       <FinalCta />
     </>
   );

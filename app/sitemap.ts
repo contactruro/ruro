@@ -1,4 +1,4 @@
-import type { MetadataRoute } from "next";
+﻿import type { MetadataRoute } from "next";
 import { journal, studies } from "@/lib/content";
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/services";
@@ -14,7 +14,7 @@ const UPDATED = {
   journal: "2026-10-23",
   projects: "2026-10-22",
   work: "2026-10-21",
-  process: "2026-10-15",
+  process: "2026-12-02",
   contact: "2026-10-14",
   study: "2026-10-08",
   "study:bill-gates": "2026-10-21",
@@ -67,3 +67,4 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
   return [...pages, reviewPage, ...servicePages, ...projectPages, ...essays, ...studyPages];
 }
+

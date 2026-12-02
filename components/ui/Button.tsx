@@ -28,9 +28,13 @@ type Props = {
 
 export function Button({ href, children, variant = "solid", size = "md", icon = true, className = "" }: Props) {
   const sizing = size === "lg" ? "min-h-13 px-7 text-[0.9375rem]" : "min-h-11 px-5 text-sm";
+  const external = /^https?:\/\//.test(href);
+  const Tag = external ? "a" : Link;
+  const extra = external ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
-    <Link
+    <Tag
       href={href}
+      {...extra}
       data-track="cta_click"
       data-track-label={typeof children === "string" ? children : undefined}
       data-track-href={href}
@@ -44,6 +48,6 @@ export function Button({ href, children, variant = "solid", size = "md", icon = 
           className="size-5 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1"
         />
       )}
-    </Link>
+    </Tag>
   );
 }

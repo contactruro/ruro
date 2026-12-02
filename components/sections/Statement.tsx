@@ -3,14 +3,13 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
-import { HandsStage } from "../atelier/HandsStage";
 
 /* One large statement, set apart from the hero. Words start quiet and wake one at a time as they
    cross the reading line, in reading order. The text is real and fully visible without
    JavaScript, and under reduced motion. */
 const sentences = [
   "Before they meet you, they search for you.",
-  "What they find is your first chapter. Most people have never read it.",
+  "What they find shapes how they see you.",
 ];
 
 export function Statement() {
@@ -44,13 +43,13 @@ export function Statement() {
 
   let n = -1;
   return (
-    <section aria-labelledby="statement-label" className="relative overflow-hidden tone-peach bg-tone pt-24 md:pt-36 lg:pb-[22rem]">
-      <div className="relative z-10 container-ed grid gap-10 lg:grid-cols-12">
-        <p id="statement-label" className="eyebrow text-accent lg:col-span-3 lg:pt-3">
+    <section aria-labelledby="statement-label" className="relative overflow-hidden tone-peach bg-tone pt-24 md:pt-36 pb-[19rem] sm:pb-[21rem] lg:pb-[23rem]">
+      <div className="relative z-10 container-ed flex flex-col items-center text-center">
+        <p id="statement-label" className="eyebrow text-accent">
           The problem
         </p>
-        <div className="lg:col-span-9">
-          <p className="display max-w-4xl text-4xl md:text-5xl xl:text-6xl">
+        <div className="mt-8 flex flex-col items-center">
+          <p className="display mx-auto max-w-4xl text-4xl md:text-5xl xl:text-6xl">
             {words.map((ws, si) => (
               <span key={si} className="block pb-2 last:pb-0">
                 {ws.map((w) => {
@@ -85,8 +84,11 @@ export function Statement() {
           </Link>
         </div>
       </div>
-      {/* The one picture: below the words on a phone, bottom right beside them on a desktop. */}
-      <HandsStage className="mx-auto mt-10 h-64 w-full max-w-xl sm:h-80 lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:h-[26rem] lg:w-[min(52rem,62vw)] lg:max-w-none" />
+      {/* A faint painted landscape across the foot of the section, then the two hands over it, both behind the words. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/art/frames/vineyard.webp" alt="" aria-hidden loading="lazy" draggable={false} className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[75%] w-full select-none object-cover object-bottom opacity-[0.22] [mask-image:linear-gradient(to_top,#000_40%,transparent_100%)]" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/art/frames/hands.webp" alt="" aria-hidden loading="lazy" draggable={false} className="jr-float pointer-events-none absolute inset-x-0 bottom-6 z-0 mx-auto w-[min(32rem,92vw)] select-none [mask-image:linear-gradient(to_right,transparent_0,#000_14%,#000_86%,transparent_100%)]" style={{ "--fa": "5px" } as React.CSSProperties} />
     </section>
   );
 }

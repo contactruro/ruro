@@ -585,16 +585,16 @@ export const journal: Essay[] = [
    come from `studio` in lib/site.ts and are added by the FAQ component when set. */
 export const faqs = [
   {
-    q: "What is RURO?",
-    a: "RURO (ruro.in) is a web design and digital identity studio founded by Aarupadaiyar KJ. We research, write, design, build and maintain personal websites for founders, executives and established professionals, working with clients in India and around the world. The name stands for Reputation. Uniquely. Represented. Online. RURO is not connected to any other company that shares the name.",
+    q: "What does RURO build?",
+    a: "Bespoke personal websites for founders, executives, business owners, investors and established professionals. We also build commercial websites for businesses. RURO (ruro.in) is a web design studio founded by Aarupadaiyar KJ, working with clients in India and around the world. RURO is not connected to any other company that shares the name.",
   },
   {
-    q: "What is a digital estate?",
-    a: "It is our name for a personal website done properly. It holds your story, your work, your press and your ideas. We write it with you, design it for you, build it at your own address, and keep it up to date.",
+    q: "Who is a personal website for?",
+    a: "Anyone whose name is searched before a meeting, a deal or an introduction: founders, CEOs, executives, investors, business owners and established creators.",
   },
   {
     q: "How is this different from a web agency?",
-    a: "An agency starts with design. We start with you. We interview you, check what is online about you, and write your story. The website comes after that.",
+    a: "An agency starts with design. We start with you. We interview you, write your story, and then design and build the website around it.",
   },
   {
     q: "How much of my time does it take?",
@@ -602,11 +602,11 @@ export const faqs = [
   },
   {
     q: "How long does it take?",
-    a: "Two weeks at most, from the first call to launch.",
+    a: "Up to two weeks, from the first call to launch.",
   },
   {
     q: "Do I have to write it myself?",
-    a: "No. We interview you and, if you agree, people who know your work. We write the first draft. You approve every word.",
+    a: "No. We interview you and write the first draft. You approve every word.",
   },
   {
     q: "Who owns the website?",
@@ -618,7 +618,15 @@ export const faqs = [
   },
   {
     q: "What happens after launch?",
-    a: "We can keep your site up to date. We add your news, talks and articles, keep it safe, and check how you show up in search.",
+    a: "We can keep your site up to date: add your news, talks and articles, keep it secure, and check how you show up in search.",
+  },
+  {
+    q: "Do you build business websites?",
+    a: "Yes. We build commercial websites for businesses: strategy, design, development, landing pages and redesigns. Personal websites are our main work.",
+  },
+  {
+    q: "Can you guarantee Google rankings or AI citations?",
+    a: "No. We set up search and AI discoverability properly and keep monitoring it, but nobody can honestly guarantee rankings, Knowledge Panels, AI Overviews or AI citations.",
   },
 ];
 

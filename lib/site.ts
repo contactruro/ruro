@@ -40,10 +40,30 @@ export const socials = [
   { label: "Instagram", href: "https://www.instagram.com/ruro.in" },
 ] as const;
 
+/* Every enquiry goes to WhatsApp, with the first message already written. There is no form and nothing is collected on the
+   site: the visitor opens a chat with the studio. The number is kept in one place so it can never differ between pages. */
+export const whatsapp = {
+  /** International format, digits only, as wa.me expects. */
+  number: "916374597047",
+  display: "+91 63745 97047",
+} as const;
+
+export function waLink(message: string) {
+  return `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(message)}`;
+}
+
+/** The ready-made first messages. */
+export const wa = {
+  personal: waLink("Hi RURO, I'd like to talk about a personal website."),
+  business: waLink("Hi RURO, I'd like to talk about a website for my business."),
+  audit: waLink("Hi RURO, I'd like a review of my online presence."),
+  general: waLink("Hi RURO, I'd like to start a conversation."),
+} as const;
+
 /* One primary and one secondary action, used everywhere. */
 export const cta = {
-  primary: { label: "Review my online presence", href: "/contact?type=audit" },
-  secondary: { label: "Start a conversation", href: "/contact" },
+  primary: { label: "Review my online presence", href: wa.audit },
+  secondary: { label: "Start a conversation", href: wa.general },
 } as const;
 
 export const nav = [

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
-import { footerNav, legalNav, site, socials, studio } from "@/lib/site";
+import { ArrowUpRight, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { footerNav, legalNav, site, socials, studio, wa, whatsapp } from "@/lib/site";
 import { AnalyticsSettingsButton } from "./Analytics";
 import { Wordmark } from "./ui/Wordmark";
 import { FooterFigure } from "./FooterFigure";
@@ -37,6 +37,11 @@ export function Footer() {
               {site.email}
               <ArrowUpRight aria-hidden className="size-6 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 md:size-7" />
             </a>
+            <a href={wa.general} target="_blank" rel="noopener noreferrer" data-track="whatsapp_start" data-track-label="Footer WhatsApp" className="mt-3 inline-flex items-center gap-2.5 py-1 text-lg text-[#f5efe3] transition-colors duration-300 hover:text-[#e6c27a]">
+              <WhatsappLogo aria-hidden weight="fill" className="size-6 text-[#25d366]" />
+              WhatsApp {whatsapp.display}
+            </a>
+            <br />
             <a href={`mailto:${site.emailAlt}`} className="link-underline mt-2 inline-block py-2 text-lg text-[#f5efe3]/85 hover:text-[#e6c27a]">
               {site.emailAlt}
             </a>

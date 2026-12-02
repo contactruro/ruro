@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The two service-approach pages now live on the Process page.
+  async redirects() {
+    return [
+      { source: "/personal-websites", destination: "/process#personal", permanent: true },
+      { source: "/commercial-websites", destination: "/process#commercial", permanent: true },
+      { source: "/business", destination: "/process#commercial", permanent: true },
+    ];
+  },
   // The film frames never change under the same name, so browsers and the CDN can keep them for a year.
   async headers() {
     return [

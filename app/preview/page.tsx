@@ -4,6 +4,7 @@ import { HeroGreek } from "@/components/sections/HeroGreek";
 import { HomeIntro } from "@/components/sections/HomeIntro";
 const Statement = dynamic(() => import("@/components/sections/Statement").then((m) => m.Statement));
 const Services = dynamic(() => import("@/components/sections/Services").then((m) => m.Services));
+const CommercialServices = dynamic(() => import("@/components/sections/CommercialIntro").then((m) => m.CommercialServices));
 const SampleSection = dynamic(() => import("@/components/sections/SampleSection").then((m) => m.SampleSection));
 const Engagement = dynamic(() => import("@/components/sections/Engagement").then((m) => m.Engagement));
 const Studio = dynamic(() => import("@/components/sections/Studio").then((m) => m.Studio));
@@ -22,6 +23,7 @@ export default function Preview() {
       <HomeIntro />
       <Statement />
       <Services />
+      <CommercialServices />
       <SampleSection />
       <Engagement />
       <Studio />

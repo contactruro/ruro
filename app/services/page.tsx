@@ -19,15 +19,32 @@ export default function ServicesPage() {
     <>
       <PageHeader
         tone="sky"
-        scene="sun"
+        scene="sisyphus"
         eyebrow="Services"
         lines={["What we do,", <span key="b" className="text-accent">plainly.</span>]}
         intro={
-          <p>
+          <p className="max-w-md">
             RURO is a web design and digital identity studio. We design, write, build and maintain personal websites for {WHO_SHORT}. Five services, one studio, no packages.
           </p>
         }
       />
+
+      <section aria-label="Two approaches" className="container-ed pb-16 md:pb-20">
+        <div className="grid gap-6 md:grid-cols-2">
+          <Link href="/process#personal" data-track="cta_click" data-track-label="Explore Personal Website Approach" className="group flex flex-col rounded-2xl bg-[#17233b] p-8 text-[#f5efe3] md:p-10">
+            <span className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-[#e6c27a]">Our main work</span>
+            <span className="display mt-4 text-4xl md:text-5xl">Personal websites</span>
+            <span className="mt-4 text-lg text-[#f5efe3]/80">For founders, executives and influential individuals.</span>
+            <span className="mt-8 inline-flex items-center gap-2 font-medium text-[#e6c27a]">Explore Personal Website Approach <ArrowRight aria-hidden weight="bold" className="size-5 transition-transform group-hover:translate-x-1" /></span>
+          </Link>
+          <Link href="/process#commercial" data-track="cta_click" data-track-label="Explore Commercial Website Approach" className="group flex flex-col rounded-2xl border border-[#17233b]/25 bg-white/70 p-8 md:p-10">
+            <span className="font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-accent">Also</span>
+            <span className="display mt-4 text-4xl text-[#17233b] md:text-5xl">Commercial websites</span>
+            <span className="mt-4 text-lg text-ink/75">For businesses that need to be understood and found.</span>
+            <span className="mt-8 inline-flex items-center gap-2 font-medium text-accent">Explore Commercial Website Approach <ArrowRight aria-hidden weight="bold" className="size-5 transition-transform group-hover:translate-x-1" /></span>
+          </Link>
+        </div>
+      </section>
 
       <section aria-label="All services" className="container-ed pb-24 md:pb-32">
         <ol className="flex flex-col">
@@ -51,7 +68,7 @@ export default function ServicesPage() {
         </p>
       </section>
 
-      <FinalCta variant="process" />
+      <FinalCta variant="services" />
     </>
   );
 }

@@ -146,7 +146,7 @@ export default async function ServicePage({ params }: Params) {
           </nav>
         </Reveal>
       </article>
-      <FinalCta variant="process" />
+      <FinalCta variant="services" />
     </>
   );
 }

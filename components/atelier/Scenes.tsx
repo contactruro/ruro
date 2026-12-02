@@ -22,7 +22,9 @@ export function IntroScene() {
   return (
     <ParallaxScene>
       <Layer src={`${A}/clouds-b.webp`} className="bottom-[-4%] left-[-12%] w-[min(72rem,110vw)] opacity-80" depth={0.35} scroll={60} float={false} feather shadow={false} />
-      <Layer src={`${A}/angels.webp`} className="left-[-6%] top-[-14%] hidden w-[min(30rem,46vw)] md:block" depth={0.8} feather shadow={false} />
+      {/* the painted pair split to either side of the section: one putto at the left edge, one at the right, both quiet */}
+      <Layer src={`${A}/angels.webp`} className="left-[1%] top-[1rem] hidden w-[min(26rem,34vw)] opacity-60 [clip-path:inset(0_50%_0_0)] md:block" depth={0.8} feather shadow={false} />
+      <Layer src={`${A}/angels.webp`} className="right-[1%] top-[1rem] hidden w-[min(26rem,34vw)] opacity-60 [clip-path:inset(0_0_0_50%)] md:block" depth={0.8} feather shadow={false} />
     </ParallaxScene>
   );
 }
@@ -86,7 +88,10 @@ export function FinalScene() {
   );
 }
 
-const HEADER: Record<string, { src: string; cls: string }> = {
+const HEADER: Record<string, { src: string; cls: string; pos?: string }> = {
+  seated: { src: "seated", cls: "w-[min(30rem,34vw)]" },
+  zeusstatue: { src: "zeus-statue", cls: "w-[min(22rem,26vw)]" },
+  sisyphus: { src: "sisyphus", cls: "w-[min(23rem,27vw)]", pos: "left-[69%] -ml-[min(11.5rem,13.5vw)]" },
   reader: { src: "reader", cls: "w-[min(40rem,44vw)]" },
   laptop: { src: "laptop", cls: "w-[min(42rem,46vw)]" },
   laurel: { src: "laurel", cls: "w-[min(30rem,34vw)]" },
@@ -112,7 +117,7 @@ export function HeaderScene({ variant = "clouds" }: { variant?: HeaderVariant })
       <Layer src={`${A}/clouds-b.webp`} className="inset-x-[-6%] bottom-[-8%] w-[112%] opacity-85" depth={0.3} scroll={50} float={false} feather shadow={false} />
       <Layer src={`${A}/angels.webp`} className="right-[-4%] top-[-2rem] hidden w-[min(30rem,40vw)] md:block" depth={0.7} feather shadow={false} z={0} />
       {/* one large figure standing on the section's floor at the right, its cut base hidden by the section edge */}
-      {o && <Layer src={`${A}/${o.src}.webp`} className={`bottom-0 right-[2%] hidden h-[90%] lg:block ${o.cls}`} fit scroll={0} depth={1} tilt={4} float={false} drag z={2} />}
+      {o && <Layer src={`${A}/${o.src}.webp`} className={`bottom-0 ${o.pos ?? "right-[2%]"} hidden h-[90%] lg:block ${o.cls}`} fit scroll={0} depth={1} tilt={4} float={false} drag z={2} />}
     </ParallaxScene>
   );
 }

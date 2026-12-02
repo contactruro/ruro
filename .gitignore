@@ -11,3 +11,8 @@ next-env.d.ts
 design-archive/*
 !design-archive/gemini_generated_video_*.mp4
 .claude/settings.local.json
+
+leads/
+
+# Local design experiments and saved test designs (other artists' paintings, never pushed)
+avenger-greek-code/
