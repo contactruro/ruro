@@ -248,14 +248,14 @@ html:not(.pre-done) .lpx-bust { animation-play-state: paused; }
 .lp-results .lp-rcard { background: #fff; box-shadow: inset 0 0 0 1.5px #0a0a0a; }
 .lp-results .lp-rcard p { color: #4d4943; }
 .lp-results .lp-chip { background: var(--lp-burgundy); color: #fff; }
-.lp-results .lp-proof article { background: #fff; box-shadow: inset 0 0 0 1.5px #0a0a0a, 0.6rem 0.6rem 0 var(--lp-burgundy); }
+.lp-results .lp-proof article { background: #fff; box-shadow: inset 0 0 0 1.5px #0a0a0a; }
 .lp-results .lp-proof .num { color: #0a0a0a; font-size: clamp(5.5rem, 11vw, 8.5rem); font-weight: 800; }
 .lp-results .lp-proof .num.red { color: var(--lp-burgundy); }
 .lp-results .lp-proof dl { border-top-color: rgb(10 10 10 / 0.25); }
 .lp-results .lp-proof dt { color: var(--lp-muted); }
 .lp-results .lp-proof dd { color: #0a0a0a; }
 .lp-results dd { color: #4d4943; }
-.lp-reports img { display: block; width: 100%; height: auto; border-radius: 0.9rem; box-shadow: 0 0 0 1.5px #0a0a0a, 0.5rem 0.5rem 0 var(--lp-burgundy); }
+.lp-reports img { display: block; width: 100%; height: auto; border-radius: 0.9rem; box-shadow: 0 0 0 1.5px #0a0a0a; }
 .lp-reports figcaption { margin-top: 0.9rem; font-size: 0.8rem; color: var(--lp-muted); }
 
 /* hero type: Bricolage Grotesque; the red word is upright, and text logos are set smaller with a marker highlight */
@@ -327,7 +327,7 @@ html:not(.pre-done) .lpx-bust { animation-play-state: paused; }
 @media (min-width: 1024px) and (hover: hover) {
   .lp-index a { position: relative; }
   .lp-index .pop { display: block; position: absolute; left: 46%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 5; }
-  .lp-index .pop img { position: absolute; left: 0; top: 0; width: 15rem; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.5rem; border: 1px solid rgb(10 10 10 / 0.9); box-shadow: 6px 6px 0 var(--lp-burgundy); background: #fff; opacity: 0; transform: translate(-50%, -30%) scale(0.7) rotate(0deg); transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
+  .lp-index .pop img { position: absolute; left: 0; top: 0; width: 15rem; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.5rem; border: 1px solid rgb(10 10 10 / 0.9); box-shadow: 0 12px 30px -12px rgb(10 10 10 / 0.35); background: #fff; opacity: 0; transform: translate(-50%, -30%) scale(0.7) rotate(0deg); transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1); }
   .lp-index a:hover .pop img { opacity: 1; }
   .lp-index a:hover .pop img:nth-child(1) { transform: translate(-190%, -62%) scale(1) rotate(-6deg); }
   .lp-index a:hover .pop img:nth-child(2) { transform: translate(-50%, -78%) scale(1) rotate(2deg); transition-delay: 0.05s; }
@@ -461,7 +461,7 @@ html:not(.pre-done) .lpx-bust { animation-play-state: paused; }
 
 /* Visibility: a Lighthouse report card instead of a decorative figure */
 .lp-root .lp-score-slot { display: none; }
-.lp-root .lp-score { background: #fff; border: 1.5px solid #0a0a0a; border-radius: 1rem; padding: 1.1rem 1.25rem 1rem; box-shadow: 0.45rem 0.45rem 0 rgb(200 16 46 / 0.9); }
+.lp-root .lp-score { background: #fff; border: 1.5px solid #0a0a0a; border-radius: 1rem; padding: 1.1rem 1.25rem 1rem; }
 .lp-root .lp-score-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: 0.8rem; color: #55524b; }
 .lp-root .lp-score-top b { color: #0a0a0a; font-weight: 600; }
 .lp-root .lp-score ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-top: 1rem; }
@@ -543,7 +543,7 @@ html:not(.pre-done) .lpx-bust { animation-play-state: paused; }
 .lp-root .lpa-grid { display: grid; gap: 1.5rem; margin-top: 3rem; }
 @media (min-width: 1100px) { .lp-root .lpa-grid { grid-template-columns: 1fr 1fr; gap: 1.75rem; margin-top: 3.5rem; } }
 .lp-root .lpa-card { display: grid; gap: 1.5rem; border: 1.5px solid #0a0a0a; border-radius: 1.6rem; padding: 1.75rem; background: #fff; transition: box-shadow 0.35s cubic-bezier(0.23, 1, 0.32, 1), transform 0.35s cubic-bezier(0.23, 1, 0.32, 1); }
-.lp-root .lpa-card:hover { transform: translateY(-4px); box-shadow: 0.5rem 0.5rem 0 rgb(200 16 46 / 0.9); }
+.lp-root .lpa-card:hover { transform: translateY(-4px); }
 @media (min-width: 640px) { .lp-root .lpa-card { grid-template-columns: 1fr 13rem; padding: 2.25rem; gap: 2rem; } }
 .lp-root .lpa-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--lp-burgundy, #c8102e); }
 .lp-root .lpa-text h3 { margin-top: 0.8rem; font-size: clamp(2rem, 3.2vw, 2.7rem); line-height: 1.05; color: #0a0a0a; }

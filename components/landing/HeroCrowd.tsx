@@ -23,7 +23,7 @@ const CSS = `
 .rch,.rch *{box-sizing:border-box}
 .rch .fx{position:absolute;z-index:3;left:0;top:0;width:100%;height:100%}
 .rch .beacon{position:absolute;z-index:5;left:50%;top:0;width:132px;height:60px;margin-left:-66px}
-.rch .btile{width:100%;height:100%;border-radius:16px;background:#fff;display:grid;place-items:center;border:1.5px solid #0a0a0a;box-shadow:5px 5px 0 var(--route)}
+.rch .btile{width:100%;height:100%;border-radius:16px;background:#fff;display:grid;place-items:center;border:1.5px solid #0a0a0a}
 .rch .btile img{width:88px;height:auto;display:block}
 .rch .compose{position:absolute;z-index:5;left:50%;top:74px}
 .rch .cen{position:absolute;left:0;top:0;transform:translateX(-50%);width:max-content}
