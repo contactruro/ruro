@@ -19,10 +19,10 @@ const essays = [
 ];
 
 const resume = [
-  { a: "OpenAI", b: "CEO · AI research and products", y: "2019—Present" },
-  { a: "Y Combinator", b: "President · Startup accelerator", y: "2014—19" },
-  { a: "Loopt", b: "Co-founder · Location-sharing app", y: "2005—12" },
-  { a: "Stanford University", b: "Computer science, left to start Loopt", y: "2003—05" },
+  { a: "OpenAI", b: "CEO · AI research and products", y: "2019 to Present" },
+  { a: "Y Combinator", b: "President · Startup accelerator", y: "2014 to 2019" },
+  { a: "Loopt", b: "Co-founder · Location-sharing app", y: "2005 to 2012" },
+  { a: "Stanford University", b: "Computer science, left to start Loopt", y: "2003 to 2005" },
 ];
 
 /* A fixed scatter of soft discs: the dappled light of a tree, blurred and slowly swaying. */

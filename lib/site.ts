@@ -15,13 +15,13 @@ export const site = {
    Anything left as null is simply not shown on the site, so nothing is ever implied
    that the studio has not committed to. Fill these in before launch. */
 export const studio = {
-  /** e.g. "From ₹4,00,000" — shown in the facts line, the pricing block and the FAQ. */
+  /** e.g. "From ₹4,00,000": shown in the facts line, the pricing block and the FAQ. */
   priceFrom: null as string | null,
   /** e.g. "Stewardship from ₹40,000 a month". */
   stewardshipFrom: null as string | null,
-  /** e.g. "two working days" — shown under the enquiry form only once you can keep it. */
+  /** e.g. "two working days": shown under the enquiry form only once you can keep it. */
   replyWithin: null as string | null,
-  /** e.g. "five working days" — how long a Presence Audit takes to deliver. */
+  /** e.g. "five working days": how long a Presence Audit takes to deliver. */
   auditWithin: null as string | null,
   /** A booking page (Cal.com, Calendly…). Set NEXT_PUBLIC_BOOKING_URL to show "Book a call". */
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || null,

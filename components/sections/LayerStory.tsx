@@ -205,7 +205,7 @@ function Proof({ still }: { still: boolean }) {
             </motion.span>
           ))}
         </p>
-        <p className="mt-2 pl-6 font-mono text-[0.6875rem] uppercase tracking-[0.14em] opacity-70">— Illustrative source</p>
+        <p className="mt-2 pl-6 font-mono text-[0.6875rem] uppercase tracking-[0.14em] opacity-70">Illustrative source</p>
       </div>
       <motion.span
         className="w-fit rounded-none border-2 border-current px-3 py-1 font-mono text-[0.6875rem] font-semibold uppercase tracking-[0.16em]"

@@ -12,10 +12,10 @@ const PEEPS = ["381d6479-f5b5-49ca-82f3-474c87c62996", "9df39fca-20db-4273-bf7e-
 type Reach = { tag: string; tc: "caution" | "route" | "plain"; signal: string; lab: string; line: string; rtag: string; rc: "caution" | "route" | "plain"; reply: string };
 
 const DATA: Reach[] = [
-  { tag: "Searching", tc: "caution", signal: "Looking for the best website design agency", lab: "RURO", line: "Websites built to bring you leads —", rtag: "Enquiry", rc: "route", reply: "Can we talk about my project?" },
-  { tag: "Searching", tc: "caution", signal: "Needs someone to build a lead-generation website", lab: "RURO", line: "Built around enquiries, not just looks —", rtag: "Enquiry", rc: "route", reply: "Can you build one for us?" },
-  { tag: "AI answer", tc: "plain", signal: "Asked an AI for a web studio that gets clients", lab: "RURO", line: "Clear, fast, made to convert —", rtag: "Question", rc: "plain", reply: "What does a website cost?" },
-  { tag: "Referral", tc: "route", signal: "A friend recommended a web designer", lab: "RURO", line: "Welcome, see how we work —", rtag: "Enquiry", rc: "route", reply: "Can we book a call this week?" },
+  { tag: "Searching", tc: "caution", signal: "Looking for the best website design agency", lab: "RURO", line: "Websites built to bring you leads.", rtag: "Enquiry", rc: "route", reply: "Can we talk about my project?" },
+  { tag: "Searching", tc: "caution", signal: "Needs someone to build a lead-generation website", lab: "RURO", line: "Built around enquiries, not just looks.", rtag: "Enquiry", rc: "route", reply: "Can you build one for us?" },
+  { tag: "AI answer", tc: "plain", signal: "Asked an AI for a web studio that gets clients", lab: "RURO", line: "Clear, fast, made to convert.", rtag: "Question", rc: "plain", reply: "What does a website cost?" },
+  { tag: "Referral", tc: "route", signal: "A friend recommended a web designer", lab: "RURO", line: "Welcome, see how we work.", rtag: "Enquiry", rc: "route", reply: "Can we book a call this week?" },
 ];
 
 const CSS = `

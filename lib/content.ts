@@ -105,7 +105,7 @@ export const notFor = [
   "A website for everyone",
 ];
 
-/* ESTATES WE STUDY — real personal websites RURO did NOT build, used as reference studies.
+/* ESTATES WE STUDY: real personal websites RURO did NOT build, used as reference studies.
    Never present these as RURO client work. Each breakdown describes the site's homepage as captured
    on 8 October 2026 (preview images in /public/studies) plus publicly reported facts. Palette values
    were sampled from those captures. Re-check a site before adding anything new about it. */
@@ -641,7 +641,7 @@ export const audit = {
   ],
 };
 
-/* TEAM PLACEHOLDERS — replace with the real people behind RURO before launch.
+/* TEAM PLACEHOLDERS: replace with the real people behind RURO before launch.
    Entries marked placeholder render with a visible placeholder tag. */
 export type Venture = { name: string; role: string; text: string; url?: string };
 export type Person = { name: string; role: string; bio: string; photo?: string; website?: string; ventures?: Venture[]; placeholder?: true };

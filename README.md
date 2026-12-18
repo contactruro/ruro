@@ -1,4 +1,4 @@
-# RURO — Digital Identity Studio
+# RURO | Digital Identity Studio
 
 The official RURO website. *Your name carries weight. Own what it says.*
 
