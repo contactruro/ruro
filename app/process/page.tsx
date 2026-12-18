@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { ProcessTimeline } from "@/components/process/ProcessTimeline";
 import { ProcessApproaches } from "@/components/process/ProcessApproaches";
+import { ProcessSearchBlog } from "@/components/process/ProcessSearchBlog";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Faq } from "@/components/sections/Faq";
 import { faqs } from "@/lib/content";
@@ -33,6 +34,7 @@ export default function ProcessPage() {
       />
       <ProcessTimeline />
       <ProcessApproaches />
+      <ProcessSearchBlog />
 
       <Faq />
       <FinalCta variant="process" />

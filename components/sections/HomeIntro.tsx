@@ -11,7 +11,7 @@ const principles = [
 
 export function HomeIntro() {
   return (
-    <section aria-labelledby="intro-title" className="relative overflow-hidden bg-tone py-24 md:py-36">
+    <section aria-labelledby="intro-title" className="relative overflow-hidden bg-white py-24 md:py-36">
       <div className="relative z-10 container-ed relative grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
         <div className="relative z-10 lg:col-span-6">
           <p className="eyebrow text-accent">Why a personal website</p>
@@ -36,7 +36,7 @@ export function HomeIntro() {
 
         {/* one painting in an arched frame, on a soft warm halo */}
         <div className="relative lg:col-span-6">
-          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(230,194,122,0.28),transparent)]" />
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-10 aspect-square w-[85%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(230,194,122,0.14),transparent)]" />
           <figure className="mx-auto w-full max-w-[26rem] lg:ml-auto lg:mr-6">
             <div className="overflow-hidden rounded-t-[999px] rounded-b-2xl shadow-[0_40px_70px_-30px_rgba(23,35,59,0.55)] ring-1 ring-[#17233b]/15">
               {/* eslint-disable-next-line @next/next/no-img-element */}

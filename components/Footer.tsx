@@ -37,9 +37,9 @@ export function Footer() {
               {site.email}
               <ArrowUpRight aria-hidden className="size-6 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1 md:size-7" />
             </a>
-            <a href={wa.general} target="_blank" rel="noopener noreferrer" data-track="whatsapp_start" data-track-label="Footer WhatsApp" className="mt-3 inline-flex items-center gap-2.5 py-1 text-lg text-[#f5efe3] transition-colors duration-300 hover:text-[#e6c27a]">
-              <WhatsappLogo aria-hidden weight="fill" className="size-6 text-[#25d366]" />
-              WhatsApp {whatsapp.display}
+            <a href={wa.general} target="_blank" rel="noopener noreferrer" data-track="whatsapp_start" data-track-label="Footer WhatsApp" className="mt-5 inline-flex min-h-12 items-center gap-2.5 rounded-lg bg-[#f5efe3] px-6 text-[0.9375rem] font-semibold text-[#17233b] transition-colors duration-300 hover:bg-white">
+              <WhatsappLogo aria-hidden weight="fill" className="size-5 text-[#25d366]" />
+              Chat on WhatsApp
             </a>
             <br />
             <a href={`mailto:${site.emailAlt}`} className="link-underline mt-2 inline-block py-2 text-lg text-[#f5efe3]/85 hover:text-[#e6c27a]">

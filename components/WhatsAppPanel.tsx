@@ -34,7 +34,7 @@ export function WhatsAppPanel({ audit = false }: { audit?: boolean }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block text-lg font-semibold leading-tight md:text-xl">Chat on WhatsApp</span>
-          <span className="mt-0.5 block text-sm text-[#f5efe3]/70">{whatsapp.display} · about {lead.label.toLowerCase()}</span>
+          <span className="mt-0.5 block text-sm text-[#f5efe3]/70">About {lead.label.toLowerCase()}</span>
         </span>
         <ArrowRight aria-hidden weight="bold" className="size-6 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
       </a>

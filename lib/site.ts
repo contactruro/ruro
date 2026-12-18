@@ -49,7 +49,8 @@ export const whatsapp = {
 } as const;
 
 export function waLink(message: string) {
-  return `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(message)}`;
+  /* an internal address, so the number is never written into the page; /wa forwards to WhatsApp */
+  return `/wa?m=${encodeURIComponent(message)}`;
 }
 
 /** The ready-made first messages. */

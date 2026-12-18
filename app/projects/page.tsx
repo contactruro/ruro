@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { pageMeta } from "@/lib/seo";
 import { PageHeader } from "@/components/PageHeader";
 import { ProjectRow } from "@/components/ProjectCard";
@@ -17,7 +16,7 @@ export const metadata: Metadata = pageMeta({
 
 /* The order of the list. A site with a full case study (Keshav, Steven Bennett) keeps its two buttons; the others link to the live site. */
 type Item = { slug: string; p: Project } | { slug: string; b: BuiltSite };
-const ORDER = ["x6", "indie-studio", "northbeam-infra", "stat6-gulf", "keshav-home-interiors", "arcvale", "steven-bennett"];
+const ORDER = ["stat6-erp", "x6", "indie-studio", "northbeam-infra", "stat6-gulf", "keshav-home-interiors", "arcvale", "steven-bennett"];
 
 export default function ProjectsPage() {
   const items = ORDER.flatMap<Item>((slug) => {
@@ -37,21 +36,6 @@ export default function ProjectsPage() {
           <p>
             Websites we built, end to end. Two of them have a full case study: the brief, how we worked with the client,
             what we delivered and how the finished site measures up. The others link straight to the live site.
-          </p>
-        }
-        aside={
-          <p className="rounded-2xl border border-dashed border-accent/60 p-6 text-sm text-ink/70">
-            <span className="eyebrow mb-3 inline-block text-accent">Please note</span>
-            <br />
-            These are sites RURO built. The{" "}
-            <Link href="/sample" className="link-underline text-accent">
-              showcase concepts
-            </Link>{" "}
-            and the{" "}
-            <Link href="/work" className="link-underline text-accent">
-              studies of other people’s sites
-            </Link>{" "}
-            are not client work.
           </p>
         }
       />

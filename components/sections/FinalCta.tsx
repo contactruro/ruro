@@ -71,7 +71,7 @@ export function FinalCta({ variant }: { variant?: string }) {
         </Reveal>
 
         <Reveal delay={0.18} className="mt-6">
-          <p className={`font-mono text-xs uppercase tracking-[0.16em] ${dark ? "text-[#e6c27a]" : "text-accent"}`}>{whatsapp.display} · WhatsApp</p>
+          <p className={`font-mono text-xs uppercase tracking-[0.16em] ${dark ? "text-[#e6c27a]" : "text-accent"}`}>Reply on WhatsApp</p>
           <ul className={`mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm ${dark ? "text-[#f5efe3]/80" : "text-[#17233b]/75"}`}>
             {POINTS.map((p) => (
               <li key={p} className="flex items-center gap-2">

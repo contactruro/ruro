@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/personal-websites", destination: "/process#personal", permanent: true },
       { source: "/commercial-websites", destination: "/process#commercial", permanent: true },
+      { source: "/landing", destination: "/", permanent: true },
       { source: "/business", destination: "/process#commercial", permanent: true },
     ];
   },

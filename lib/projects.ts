@@ -186,6 +186,17 @@ export const builtSites: BuiltSite[] = [
     shows: "A homepage set out like a newspaper front page, with stories on bilingual Arabic and English sites, a WhatsApp agent, search visibility and a notebook for each of six Gulf markets, plus case files and a request for a proposal.",
   },
   {
+    slug: "stat6-erp",
+    name: "STAT6 ERP",
+    kind: "ERP website for a software solutions company",
+    domain: "erp.stat6.si",
+    url: "https://erp.stat6.si/",
+    image: "/projects/erp-stat6.jpg",
+    imageAlt: "The homepage of STAT6 ERP: “Your entire business. One connected ERP.” over a deep blue sky of clouds",
+    about: "The website for STAT6 ERP, an enterprise resource planning product from a software solutions company, which says it is designed to run a business’s core operations on one shared system.",
+    shows: "A product homepage with a sample dashboard, a map of the connected modules (finance, operations, sales, HR, projects, marketing, support and analytics), a page for each module and a request for a demo.",
+  },
+  {
     slug: "x6",
     name: "X6",
     kind: "Cryptocurrency ecosystem",
