@@ -17,6 +17,8 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { ApproachCards } from "@/components/landing/ApproachCards";
 import { WorkScroller } from "@/components/landing/WorkScroller";
 import { ServiceCards } from "@/components/landing/ServiceCards";
+import { CurvedLoop, RatingCard, ReadyMeter, SourceStack, ThoughtLine } from "@/components/landing/Widgets";
+import { ReviewMarquee, type Rating } from "@/components/landing/ReviewMarquee";
 import { ScoreCard } from "@/components/landing/ScoreCard";
 import { HeroCrowd } from "@/components/landing/HeroCrowd";
 import type { Book } from "@/components/landing/Book";
@@ -58,6 +60,17 @@ const MARQUEE = [
   ...CLIENTS.slice(8),
 ];
 
+/* The five-star ratings and each client's words, as confirmed by the studio. See ReviewMarquee for what may and may not go in here. */
+const REVIEWS: Rating[] = [
+  { who: "Interior design studio", logo: "/logos/keshav.png", service: "Commercial website", quote: "Our website was only six months old, but Aarupadaiyar found so many faults in it. He guided us on the best way to show our work, and even with so many visuals it now loads fast.", metrics: [["86", "Performance"], ["100", "SEO"], ["0.7 s", "Main content"]], source: "Google Lighthouse, desktop, one run" },
+  { who: "Software and marketing studio", logo: "/logos/stat6.png", service: "Commercial website", quote: "What stood out was how well Aarupadaiyar understood the way people in the Gulf think. Our website was built around that, at half the price another agency quoted.", metrics: [["AED 7.9k", "We paid"], ["AED 15.9k", "Another quoted us"], ["50%", "We saved"]] },
+  { who: "Engineering and construction company", logo: "/logos/northbeam.png", service: "Commercial website", quote: "Our work is hard to explain on a page. Now visitors watch a plant rise stage by stage as they scroll, and understand what we do before we say a word.", metrics: [["5", "Build stages"], ["4", "Capabilities"], ["1", "3D model"]], source: "Counted on the live site" },
+  { who: "Cryptocurrency ecosystem", logo: "/logos/x6.png", service: "Launch website", quote: "We had a complex ecosystem to explain. Aarupadaiyar laid it out clearly, from the vision all the way to the roadmap.", metrics: [["6", "Topic pages"], ["4", "Pillars"], ["1", "3D coin"]], source: "Counted on the live site" },
+  { who: "Steel door manufacturer", logo: "/logos/arcvale.png", service: "Product website", quote: "We sell fire doors, so that had to be the first thing people see. It is now. The door types are easy to find, and asking us for a quote takes no effort.", metrics: [["4", "Door types"], ["6", "Process steps"], ["120", "Minute fire rating"]], source: "Counted on the live site" },
+  { who: "Tech investor", logo: "/logos/steven.png", service: "Personal website", quote: "Every line was written together with me. The words carry the whole design, and I have a private blog that only I manage.", metrics: [["97", "Performance"], ["100", "Accessibility"], ["100", "SEO"]], source: "Google Lighthouse, desktop, one run" },
+  { who: "AI animation studio", word: "indie", service: "Studio website", quote: "Companies in Mumbai and New York quoted us about $10,800. Aarupadaiyar built our website for about $2,200, with a whole 3D city made just for us. We really loved it.", metrics: [["$2.2k", "We paid"], ["$10.8k", "Others quoted us"], ["80%", "We saved"]] },
+];
+
 /* The reference sites we study, shown as screenshots. Each card links to the site it shows. */
 const STUDY = [
   { name: "Mobbin", href: "https://mobbin.com", img: "mobbin" },
@@ -88,13 +101,16 @@ const BOOKS: Book[] = BOOK_ORDER.flatMap<Book>((slug) => {
     front: [{ label: "About", text: b.about }], backTitle: "What the site shows", back: [b.shows] }] : [];
 });
 
-/* Small app-style tiles used inline in the SEO headline, showing each product's own logo. */
+/* Small app-style tiles used inline in the SEO headline. Each logo moves the way its product does while it works;
+   the motion is our own CSS, in the .lp-tile rules. */
 const TILE_SRC = { google: "google-color", chatgpt: "openai", claude: "claude-color", gemini: "gemini-color" } as const;
 function Tile({ kind }: { kind: keyof typeof TILE_SRC }) {
   return (
-    <span className="lp-tile" aria-hidden>
+    <span className={`lp-tile is-${kind}`} aria-hidden>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/logos/ai/${TILE_SRC[kind]}.svg`} alt="" width={24} height={24} draggable={false} />
+      {/* Google's four dots, which take turns with the G */}
+      {kind === "google" && <span className="lp-dots"><i /><i /><i /><i /></span>}
     </span>
   );
 }
@@ -305,6 +321,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 3a2. REVIEWS: the rating each client gave */}
+      <section id="reviews" aria-labelledby="lp-reviews" className="lp-section lp-white lpv">
+        <div className="lp-wrap">
+          <h2 id="lp-reviews" className="lp-display lpv-title">
+            Rated five stars <em>by our clients.</em>
+          </h2>
+        </div>
+        <ReviewMarquee items={REVIEWS} />
+      </section>
+
       {/* 3b. BEYOND PIXELS: what we study, as tilted screenshots around one line */}
       <section aria-labelledby="lp-beyond" className="lp-beyond">
         <h2 id="lp-beyond" className="lp-display lp-beyond-title">
@@ -314,7 +340,7 @@ export default function Home() {
         <ul className="lp-beyond-cards">
           {STUDY.map((c, i) => (
             <li key={c.name} className={`c${i + 1}`}>
-              <Drift speed={[0.3, 0.26, 0.34, 0.22, 0.3, 0.28, 0.3, 0.24, 0.32, 0.26, 0.3][i % 11]}>
+              <Drift speed={[0.3, 0.26, 0.34, 0.22, 0.3, 0.28, 0.3, 0.24, 0.32, 0.26, 0.3][i % 11]} side={([0, -1, -1, -1, -1, 0, 0, 1, 1, 1, 1] as const)[i % 11]}>
               <span className="lp-beyond-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/inspiration/${c.img}.webp`} alt={`Screenshot of ${c.name}`} width={880} height={550} loading="lazy" draggable={false} />
@@ -325,66 +351,59 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* 4. ATTENTION: midnight blue, with the one sculpture of this section */}
+      {/* 4. ATTENTION: a moving line of words, the sculpture with a quick self-rating, then the seven qualities */}
       <section id="attention" aria-labelledby="lp-attention" className="lp-section lp-white relative overflow-hidden">
-        <div className="lp-wrap grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-24">
-          <div>
-            <Reveal>
-              <p className="lp-eyebrow" style={{ color: "var(--lp-burgundy)" }}>01 · Attention</p>
-              <h2 id="lp-attention" className="lp-display mt-5 max-w-[14ch] text-5xl md:text-7xl">
-                Make the right people <em>notice.</em>
-              </h2>
-              <p className="lp-lead mt-6">
-                People look you up before they meet you, hire you or buy from you. We design the website that meets them: clear about who you are, and unmistakably yours.
-              </p>
-            </Reveal>
-            <ul className="lp-points mt-12">
-              {ATTENTION.map(([t, d], i) => (
-                <li key={t}>
-                  <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3>{t}</h3>
-                    <p>{d}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+        <CurvedLoop text="Be noticed ✦ Be remembered ✦ Be understood ✦" />
+        <div className="lp-wrap">
+          <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-24">
+            <div>
+              <Reveal>
+                <p className="lp-eyebrow" style={{ color: "var(--lp-burgundy)" }}>01 · Attention</p>
+                <h2 id="lp-attention" className="lp-display mt-5 max-w-[14ch] text-5xl md:text-7xl">
+                  Make the right people <em>notice.</em>
+                </h2>
+                <p className="lp-lead mt-6">
+                  People look you up before they meet you, hire you or buy from you. We design the website that meets them: clear about who you are, and unmistakably yours.
+                </p>
+              </Reveal>
+              <div className="mt-10">
+                <RatingCard />
+              </div>
+            </div>
+            <div aria-hidden className="relative hidden lg:flex lg:items-center lg:justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/art/myth/athena.webp" alt="" width={549} height={976} loading="lazy" draggable={false} className="h-[40rem] w-auto max-w-none select-none" />
+            </div>
           </div>
-          <div aria-hidden className="relative hidden lg:flex lg:items-center lg:justify-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/art/myth/athena.webp" alt="" width={549} height={976} draggable={false} className="h-[40rem] w-auto max-w-none select-none" />
-          </div>
+          <ul className="lpz-cards">
+            {ATTENTION.map(([t, d], i) => (
+              <li key={t}>
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="lp-display">{t}</h3>
+                <p>{d}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 5. LEADS: white, with the commercial reasoning laid out like a table */}
+      {/* 5. LEADS: a checklist meter the visitor fills in, then the commercial reasoning */}
       <section id="leads" aria-labelledby="lp-leads" className="lp-section lp-white relative overflow-hidden">
         <div className="lp-wrap">
-          <Reveal className="grid gap-8 lg:grid-cols-[1fr_1.1fr_11rem] lg:items-end">
-            <div>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+            <Reveal>
               <p className="lp-eyebrow" style={{ color: "var(--lp-burgundy)" }}>02 · Leads</p>
               <h2 id="lp-leads" className="lp-display mt-5 max-w-[13ch] text-5xl md:text-7xl">
                 Turn attention into <em>opportunities.</em>
               </h2>
-            </div>
-            <p className="lp-lead">Attention only matters if visitors know what to do with it. We build structure, messaging and calls to action that move a visitor towards a conversation with you.</p>
-            <div aria-hidden className="lp-scales">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/art/myth/scales.webp" alt="" width={362} height={468} loading="lazy" draggable={false} />
-            </div>
-          </Reveal>
-
-          <ul className="lp-points is-two mt-14">
-            {LEADS.map(([t, d], i) => (
-              <li key={t}>
-                <span className="n">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+              <p className="lp-lead mt-6">Attention only matters if visitors know what to do with it. We build structure, messaging and calls to action that move a visitor towards a conversation with you.</p>
+              <div aria-hidden className="lp-scales mt-10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/art/myth/scales.webp" alt="" width={362} height={468} loading="lazy" draggable={false} />
+              </div>
+            </Reveal>
+            <ReadyMeter items={LEADS} />
+          </div>
 
           <div className="mt-20 grid gap-6 lg:grid-cols-[1fr_1.6fr]">
             <h3 className="lp-display text-3xl md:text-4xl">The commercial reasoning behind the choices.</h3>
@@ -400,16 +419,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. VISIBILITY: beige, three groups, an honest footnote and one architectural fragment */}
+      {/* 6. VISIBILITY: how an answer gets written, what it reads, and one measured report */}
       <section id="visibility" aria-labelledby="lp-visibility" className="lp-section lp-white relative overflow-hidden">
-        <div className="lp-wrap relative">
-          <div className="lp-score-slot">
-            <ScoreCard
-              site="stevenbennett.in"
-              scores={[{ label: "Performance", value: 97 }, { label: "Accessibility", value: 100 }, { label: "Best practices", value: 100 }, { label: "SEO", value: 100 }]}
-              footer="Measured by Google Lighthouse on 18 December 2026. Largest contentful paint 1.1 s."
-            />
-          </div>
+        <div className="lp-wrap">
           <Reveal>
             <p className="lp-eyebrow" style={{ color: "var(--lp-burgundy)" }}>03 · Visibility</p>
             <h2 id="lp-visibility" className="lp-display mt-5 max-w-[15ch] text-5xl md:text-7xl">
@@ -418,17 +430,14 @@ export default function Home() {
             <p className="lp-lead mt-6">The technical and content groundwork that helps search engines, and the AI tools people now ask, understand who you are and what you offer.</p>
           </Reveal>
 
-          <div className="mt-14 grid gap-10 md:grid-cols-3">
-            {VISIBILITY.map((g) => (
-              <Reveal key={g.head}>
-                <h3 className="lp-display text-3xl">{g.head}</h3>
-                <ul className="mt-4 border-t border-[rgb(37_37_33/0.25)]">
-                  {g.items.map((it) => (
-                    <li key={it} className="border-b border-[rgb(37_37_33/0.15)] py-3 text-[0.95rem]">{it}</li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
+          <div className="lpz-vis">
+            <ThoughtLine />
+            <SourceStack sources={VISIBILITY} />
+            <ScoreCard
+              site="stevenbennett.in"
+              scores={[{ label: "Performance", value: 97 }, { label: "Accessibility", value: 100 }, { label: "Best practices", value: 100 }, { label: "SEO", value: 100 }]}
+              footer="Measured by Google Lighthouse on 18 December 2026. Largest contentful paint 1.1 s."
+            />
           </div>
 
           <p className="mt-14 max-w-[44rem] border-l-2 pl-5 text-lg" style={{ borderColor: "var(--lp-burgundy)" }}>
