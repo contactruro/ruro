@@ -26,7 +26,7 @@ export const studio = {
   /** A booking page (Cal.com, Calendly…). Set NEXT_PUBLIC_BOOKING_URL to show "Book a call". */
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || null,
   /** City the studio works from, e.g. "Bengaluru". */
-  city: null as string | null,
+  city: "Chennai" as string | null,
   /** Registered company name, shown in the footer. */
   legalName: null as string | null,
   /** Typical project length, from the process timeline. */

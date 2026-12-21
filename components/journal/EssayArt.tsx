@@ -15,6 +15,9 @@ const A = "/art/myth";
 
 /* The figure for each essay, by slug. */
 const FIGURE: Record<string, string> = {
+  "how-much-does-a-personal-website-cost-in-india": "statue-suit", // the price of building a home
+  "what-is-a-digital-identity-studio": "laurel", // the work that earns a name
+  "personal-website-vs-linkedin-vs-portfolio-builder": "greek-water", // choosing where to stand
   "what-happens-when-someone-googles-your-name": "angel-red", // a herald: someone is looking
   "your-linkedin-isnt-your-digital-identity": "greek-water", // a thinker, away from the rented room
   "your-company-has-a-website-why-dont-you": "sun-statue", // the crowned one: a company with a home
@@ -24,7 +27,7 @@ const FIGURE: Record<string, string> = {
   "why-successful-people-keep-a-website-of-their-own": "statue-suit", // someone who has arrived
 };
 const FALLBACK = ["angel-red", "greek-water", "sun-statue", "blindfold-bust", "athena", "thinker-laptop", "laurel"];
-const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
 export function EssayArt({ index, slug }: { index: number; tone?: Tone; slug?: string }) {
   const reduce = useReducedMotion();

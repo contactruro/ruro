@@ -7,11 +7,11 @@ import { site } from "@/lib/site";
 /* When each part of the site last changed in a way a reader would notice. Search engines use this to decide what to
    re-read, so it is only moved forward when the content really changes (not on every deploy). Essays carry their own date. */
 const UPDATED = {
-  home: "2026-10-23",
-  about: "2026-10-23",
+  home: "2026-12-21",
+  about: "2026-12-21",
   services: "2026-10-23",
   sample: "2026-10-23",
-  journal: "2026-10-23",
+  journal: "2026-12-21",
   projects: "2026-10-22",
   work: "2026-10-21",
   process: "2026-12-02",

@@ -14,7 +14,7 @@ import { SkyScene } from "../atelier/Scenes";
    has its own pastel tone, which carries to its row. */
 
 type E = { slug: string; title: string; dek: string; readingTime: string; date: string };
-const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 
 export const TONES: Tone[] = [
   { bg: "#efe8dc", mid: "#f1dedc", deep: "#85101c", white: "#fffcf6" },

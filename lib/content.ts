@@ -482,6 +482,53 @@ export type Essay = {
 
 export const journal: Essay[] = [
   {
+    slug: "how-much-does-a-personal-website-cost-in-india",
+    title: "How much does a personal website cost in India?",
+    dek: "It depends on what is built, not on the page count. Here is what decides it, and how we quote.",
+    readingTime: "4 min",
+    date: "2026-12-21",
+    tone: "ink-blue",
+    body: [
+      "A personal website in India can cost anything from a few thousand rupees on a template builder to a large sum for a fully custom studio build. The range is wide because the word website covers very different pieces of work. The useful question is not how much a site costs, but what the price includes.",
+      "Four things decide the cost. First, the writing: a site that only repeats what you give it is cheap, while one built from interviews, research and a story written for you takes real time. Second, the design: a template is inexpensive, a design made only for you is not. Third, the scope: a single page, a full site with a blog, and a business site with several services are different jobs. Fourth, the care after launch: security, updates and new articles need someone to look after them.",
+      "At RURO every project is custom, so we do not publish a fixed price list. After a first conversation we send a written quote that says exactly what it covers: the research, the writing, the design, the build and the launch. You see the full scope and the price before anything starts.",
+      "Looking after the site after launch is optional and quoted separately.",
+      "When you compare quotes, ask the same four questions of each: who writes the words, is the design made for you, who owns the site and the address, and what happens after launch. A lower price that leaves out the writing, or that keeps the site in the studio's account, is not a cheaper site. It is a smaller one.",
+      "If you want to know what yours would involve, start with a conversation. We will put the scope and the price in writing.",
+    ],
+  },
+  {
+    slug: "what-is-a-digital-identity-studio",
+    title: "What is a digital identity studio?",
+    dek: "A web agency builds what you ask for. A digital identity studio starts with who you are.",
+    readingTime: "3 min",
+    date: "2026-12-21",
+    tone: "rose",
+    body: [
+      "A digital identity studio designs how a person or a business is found, understood and remembered online. The website is the centre of it, but the work starts earlier, with the story, and continues after launch.",
+      "Where an agency usually starts with a brief and a design, a digital identity studio starts with you. We interview you, research what search and press already say, and write your story. Then we design and build the site around that story, and keep it current.",
+      "The work covers four things: a website at your own address, the writing on it, the way you appear on the places people check, such as search and LinkedIn, and the care that keeps all of it accurate over time.",
+      "RURO is a digital identity studio based in Chennai, India. We design, write, build and maintain personal and business websites for founders, executives, professionals and companies, in India and around the world.",
+      "The test of whether it works is simple. Search your name. If what comes up is accurate, current and in your words, the identity is working. If it is thin, out of date or about someone else, it is not.",
+    ],
+  },
+  {
+    slug: "personal-website-vs-linkedin-vs-portfolio-builder",
+    title: "Personal website, LinkedIn or portfolio builder: which do you need?",
+    dek: "Each does a different job. Here is what each one is good for, and where each one falls short.",
+    readingTime: "4 min",
+    date: "2026-12-21",
+    tone: "saffron",
+    body: [
+      "Most people ask whether they need a website when they already have LinkedIn. The honest answer is that these are different tools, and the right choice depends on what you want people to find when they search your name.",
+      "LinkedIn is good for professional networking and recruiting. It is quick to set up and widely trusted. It falls short as your home online because the format is fixed, the platform decides what is shown, and the profile is a room in someone else's building. The platform can change its rules, or your reach, at any time.",
+      "A portfolio or website builder is good for getting something live cheaply. You pick a template, add your content and publish. It falls short when you want a site that is written and designed around you, because the template shapes what you say, and you do the writing and the setup yourself.",
+      "A personal website built for you is good when your name is searched before meetings, deals and introductions. It is an address you own, with a story written for you, and it becomes the source that search engines and AI answers look to first. It costs more time or money than a template, and it needs looking after.",
+      "Most established people end up using all three: LinkedIn for networking, a builder for something simple and quick, and a site of their own as the source of truth that everything else points to. If you can only have one, and your name matters, make it the site you own.",
+      "That is the work we do at RURO. If you are not sure what you need, an online presence review shows what people find about you today and what to fix first.",
+    ],
+  },
+  {
     slug: "why-you-need-a-website",
     title: "Why you need a website, whoever you are.",
     dek: "A profile is a room in someone else’s building. A website is the building.",
@@ -584,6 +631,10 @@ export const journal: Essay[] = [
 /* Answers use only commitments already made elsewhere on the site. Pricing and reply times
    come from `studio` in lib/site.ts and are added by the FAQ component when set. */
 export const faqs = [
+  {
+    q: "What is RURO?",
+    a: "RURO is a digital identity studio based in Chennai, India, founded by Aarupadaiyar KJ. We design, write, build and maintain personal and business websites for founders, executives, professionals and companies, in India and worldwide, so that people who search your name or brand find the real you.",
+  },
   {
     q: "What does RURO build?",
     a: "Bespoke personal websites for founders, executives, business owners, investors and established professionals. We also build commercial websites for businesses. RURO (ruro.in) is a web design studio founded by Aarupadaiyar KJ, working with clients in India and around the world. RURO is not connected to any other company that shares the name.",

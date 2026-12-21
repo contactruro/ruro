@@ -28,12 +28,12 @@ import type { Book } from "@/components/landing/Book";
    The Greek art is supporting material. The earlier home page is kept outside the project in case a section is wanted back. */
 export const metadata: Metadata = {
   ...pageMeta({
-    title: "RURO | Personal Website Design for Founders & Executives in India",
+    title: "RURO | Website Design for Founders, Executives & Businesses in India",
     description:
       "RURO is a digital identity studio. We design, write, build and maintain personal and commercial websites, with the search and AI foundations, for founders, executives and businesses in India and worldwide.",
     path: "/",
   }),
-  title: { absolute: "RURO | Personal Website Design for Founders & Executives in India" },
+  title: { absolute: "RURO | Website Design for Founders, Executives & Businesses in India" },
 };
 
 const START = waLink("Hi RURO, I'd like to start a project.");
