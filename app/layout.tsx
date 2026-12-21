@@ -28,6 +28,14 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: "RURO",
+  // Google asks for a favicon whose side is a multiple of 48 px; app/favicon.ico, icon.png and apple-icon.png cover the browsers.
+  icons: {
+    icon: [
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-96.png", sizes: "96x96", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+  },
   keywords: [
     "RURO digital identity studio",
     "digital estate",

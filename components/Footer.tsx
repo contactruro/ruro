@@ -115,6 +115,14 @@ export function Footer() {
             <AnalyticsSettingsButton className="link-underline text-left" />
           </p>
         </div>
+
+        {/* Desifounder's Spotlight asks for this badge to stay on the site (it links to the RURO launch page). */}
+        <div className="mt-8 flex justify-center sm:justify-start">
+          <a href="https://desifounder.com/spotlight/project/3gf?ref=badge" target="_blank" rel="noopener" className="inline-block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://desifounder.com/badge/3gf.svg?theme=light" alt="Featured on Desifounder" width={250} height={54} loading="lazy" />
+          </a>
+        </div>
       </div>
     </footer>
   );
